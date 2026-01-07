@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦境天赋测试 - 答题页面</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-moon"></i>
+                <span>梦境天赋探索</span>
+            </div>
+        </div>
+        
+        <div class="test-container">
+            <div class="question-counter">第 1 题 / 共 30 题</div>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+            
+            <div class="question-card">
+            </div>
+            
+            <div class="disclaimer">
+            <h3><i class="fas fa-info-circle"></i> 测试说明</h3>
+            <p>本测试包含30个精心设计的梦境场景问题，请根据你真实的梦境体验或偏好选择选项。点击选项后会自动跳转到下一题，全部完成后点击提交按钮查看详细分析报告。</p>
+            <p><strong>预计用时：</strong>约5-8分钟</p>
+        </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 心灵暖宝 | 梦境天赋测试 | 仅供娱乐参考</p>
+            <p class="shop-link">
+                <i class="fas fa-heart"></i>
+                <a href="https://www.xiaohongshu.com/user/profile/671f5878000000000b033f39?xsec_token=YB7n700r-2H6XaOHvXP_rWvjpp7Wq-ZeBEd4UOBFi8HhE%3D&xsec_source=app_share&xhsshare=&shareRedId=OD0zRjg9O0E2NzUyOTgwNjZFOTo3SzlC&apptime=1767598872&share_id=9141b4fa2bbd4ef69b59ad6c760867f5" target="_blank">关注我的小红书</a>
+            </p>
+        </footer>
+    </div>
+    
+    <div class="modal" id="answerModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>提示信息</h3>
+                <button class="modal-close" id="closeAnswerModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="answerModalMessage">请先选择一个答案再继续下一题</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="confirmAnswerModal">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

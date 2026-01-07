@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心灵暖宝 | 梦境天赋测试 | 详细结果分析</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-moon"></i>
+                <span>心灵暖宝 | 梦境天赋探索</span>
+            </div>
+        </div>
+        
+        <div class="result-container">
+            <div class="result-header">
+                <div class="header-content">
+                    <h1><i class="fas fa-chart-line"></i> 梦境天赋深度分析报告</h1>
+                    <p class="subtitle">基于你的30个梦境选择，生成个性化天赋分析</p>
+                    <div class="test-info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>测试日期：<span id="testDate">2023-11-15</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-list-ol"></i>
+                            <span>完成题目：<span id="questionsCount">30/30</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-summary-card">
+                <div class="talent-badge">
+                    <div class="badge-icon" id="talentIcon">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <div class="badge-content">
+                        <span class="badge-label">核心天赋类型</span>
+                        <h2 id="talentTitle">自由创造者</h2>
+                        <p id="talentSubtitle">创新领导力 + 想象力</p>
+                    </div>
+                </div>
+                
+                <div class="dominance-score">
+                    <div class="score-circle-container">
+                        <div class="score-circle">
+                            <svg class="circle-chart" viewBox="0 0 36 36" width="100" height="100">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <path class="circle-progress" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            </svg>
+                            <div class="score-value">
+                                <span id="dominancePercent">85%</span>
+                            </div>
+                        </div>
+                        <div class="score-label">天赋显著度</div>
+                    </div>
+                    <p class="score-description" id="dominanceDescription">你的核心天赋特征非常明显，在团队中容易被识别</p>
+                </div>
+            </div>
+            
+            <div class="analysis-section"> 
+                <h2 class="section-title"> 
+                    <i class="fas fa-chart-pie"></i> 
+                    天赋维度对比分析 
+                </h2> 
+                <div class="analysis-content"> 
+                    <div class="radar-chart-container"> 
+                        <canvas id="radarChart" width="300" height="300"></canvas> 
+                    </div> 
+                    <div class="radar-explanation"> 
+                        <h3>维度说明</h3> 
+                        <div class="dimension-item"> 
+                            <span class="dimension-label">自由创造 (A)</span> 
+                            <div class="dimension-bar"> 
+                                <div class="dimension-fill" style="width: 0%; background-color: #4A90E2;"></div> 
+                            </div> 
+                            <span class="dimension-value">0/10</span> 
+                        </div> 
+                        <div class="dimension-item"> 
+                            <span class="dimension-label">逻辑分析 (B)</span> 
+                            <div class="dimension-bar"> 
+                                <div class="dimension-fill" style="width: 0%; background-color: #50C878;"></div> 
+                            </div> 
+                            <span class="dimension-value">0/10</span> 
+                        </div> 
+                        <div class="dimension-item"> 
+                            <span class="dimension-label">沟通协调 (C)</span> 
+                            <div class="dimension-bar"> 
+                                <div class="dimension-fill" style="width: 0%; background-color: #FF6B6B;"></div> 
+                            </div> 
+                            <span class="dimension-value">0/10</span> 
+                        </div> 
+                        <div class="dimension-item"> 
+                            <span class="dimension-label">艺术感知 (D)</span> 
+                            <div class="dimension-bar"> 
+                                <div class="dimension-fill" style="width: 0%; background-color: #9B59B6;"></div> 
+                            </div> 
+                            <span class="dimension-value">0/10</span> 
+                        </div> 
+                        
+                        <div class="balance-analysis"> 
+                            <h4><i class="fas fa-balance-scale"></i> 天赋平衡度</h4> 
+                            <div class="balance-score"> 
+                                <div class="score-circle small"> 
+                                    <svg class="circle-chart" viewBox="0 0 36 36" width="80" height="80"> 
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/> 
+                                        <path class="circle-progress balance" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/> 
+                                    </svg> 
+                                    <div class="score-value"> 
+                                        <span id="balancePercent">0%</span> 
+                                        <small>平衡度</small> 
+                                    </div> 
+                                </div> 
+                                <p class="balance-description">分数越均衡，说明你的天赋分布越全面</p> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div>
+            
+            <div class="detailed-analysis">
+                <div class="tab-container">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" data-tab="strengths">
+                            <i class="fas fa-bolt"></i> 优势解读
+                        </button>
+                        <button class="tab-button" data-tab="manifestation">
+                            <i class="fas fa-eye"></i> 天赋表现
+                        </button>
+                        <button class="tab-button" data-tab="activation">
+                            <i class="fas fa-rocket"></i> 激活建议
+                        </button>
+                        <button class="tab-button" data-tab="career">
+                            <i class="fas fa-briefcase"></i> 职业方向
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="strengths">
+                            <div class="loading-content">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>正在加载优势分析...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="manifestation">
+                            <div class="loading-content">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>正在加载天赋表现...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="activation">
+                            <div class="loading-content">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>正在加载激活建议...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="career">
+                            <div class="loading-content">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>正在加载职业方向...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="comparison-section">
+                <h2 class="section-title">
+                    <i class="fas fa-balance-scale"></i> 
+                    与其他类型对比
+                </h2>
+                <div id="comparisonAnalysis">
+                    <div class="loading-content">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>正在加载对比分析...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-plan-section">
+                <h2 class="section-title">
+                    <i class="fas fa-tasks"></i> 
+                    30天天赋激活计划
+                </h2>
+                <div class="action-timeline">
+                    <div class="loading-content">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>正在加载行动计划...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-actions">
+                <div class="share-section">
+                    <h4><i class="fas fa-share-alt"></i> 分享我的天赋报告</h4>
+                    <div class="share-buttons">
+                        <button class="share-btn" id="copyLink" style="background-color: #6A11CB;">
+                            <i class="fas fa-share-alt"></i> 分享报告
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="goHome" class="btn btn-outline">
+                        <i class="fas fa-home"></i> 返回首页
+                    </button>
+                    <button id="restartTest" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> 重新测试
+                    </button>
+                </div>
+            </div>
+            
+            <div class="result-disclaimer">
+                <h4><i class="fas fa-info-circle"></i> 报告说明</h4>
+                <p>本分析报告基于梦境测试的30个选择题生成，采用科学的心理学模型分析。报告结果仅供参考，个人发展受多种因素影响，建议结合实际情况灵活应用。定期重复测试可追踪天赋发展变化。</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 心灵暖宝 | 梦境天赋测试 | 专业心理学分析 | 仅供娱乐与自我探索参考</p>
+            <p class="shop-link">
+                <i class="fas fa-heart"></i>
+                <a href="https://www.xiaohongshu.com/user/profile/671f5878000000000b033f39?xsec_token=YB7n700r-2H6XaOHvXP_rWvjpp7Wq-ZeBEd4UOBFi8HhE%3D&xsec_source=app_share&xhsshare=&shareRedId=OD0zRjg9O0E2NzUyOTgwNjZFOTo3SzlC&apptime=1767598872&share_id=9141b4fa2bbd4ef69b59ad6c760867f5" target="_blank">关注我的小红书</a>
+            </p>
+        </footer>
+    </div>
+    
+    <div class="modal" id="restartModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>重新测试确认</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>确定要重新测试吗？当前结果将被清除。</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelRestart">取消</button>
+                <button class="btn btn-primary" id="confirmRestart">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="result-chart.js"></script>
+</body>
+</html>
