@@ -1,128 +1,167 @@
 document.addEventListener('DOMContentLoaded', function() {
-    initRadarChart();
-    
     initTabs();
-    
     initShareButtons();
-    
-    initTestInfo();
-    
     initButtons();
+    
+    initResultPage();
 });
 
-function initRadarChart() {
-    const ctx = document.getElementById('radarChart').getContext('2d');
-    
-    const resultData = JSON.parse(localStorage.getItem('dreamTestResult'));
-    if (!resultData) return;
-    
-    const { scores } = resultData;
-    const maxScore = 30;
-    
-    const data = [
-        (scores.A / maxScore) * 10,
-        (scores.B / maxScore) * 10,
-        (scores.C / maxScore) * 10,
-        (scores.D / maxScore) * 10
-    ];
-    
-    const mean = data.reduce((a, b) => a + b) / data.length;
-    const variance = data.reduce((sq, n) => sq + Math.pow(n - mean, 2), 0) / data.length;
-    const stdDev = Math.sqrt(variance);
-    const balancePercent = Math.max(0, 100 - (stdDev * 15));
-    
-    updateBalanceScore(balancePercent);
-    
-    const radarChart = new Chart(ctx, {
-        type: 'radar',
-        data: {
-            labels: ['自由创造', '逻辑分析', '沟通协调', '艺术感知'],
-            datasets: [{
-                label: '你的天赋分布',
-                data: data,
-                backgroundColor: 'rgba(74, 144, 226, 0.2)',
-                borderColor: '#4A90E2',
-                borderWidth: 2,
-                pointBackgroundColor: '#4A90E2',
-                pointBorderColor: '#fff',
-                pointBorderWidth: 2,
-                pointRadius: 6
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: true,
-            scales: {
-                r: {
-                    beginAtZero: true,
-                    max: 10,
-                    min: 0,
-                    ticks: {
-                        stepSize: 2,
-                        backdropColor: 'transparent',
-                        color: '#666',
-                        font: {
-                            size: 11
-                        }
-                    },
-                    pointLabels: {
-                        font: {
-                            size: 14,
-                            weight: '600',
-                            family: "'Segoe UI', 'Microsoft YaHei', sans-serif"
-                        },
-                        color: '#2c3e50'
-                    },
-                    grid: {
-                        color: 'rgba(0, 0, 0, 0.1)'
-                    },
-                    angleLines: {
-                        color: 'rgba(0, 0, 0, 0.1)'
-                    }
-                }
+function initResultPage() {
+    try {
+        const resultData = JSON.parse(localStorage.getItem('dreamTestResult'));
+        if (!resultData) {
+            console.warn('没有找到测试数据，显示默认内容');
+            const loadingElements = document.querySelectorAll('.loading-content');
+            loadingElements.forEach(element => {
+                element.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>暂无测试数据，请先完成测试</span>';
+            });
+            return;
+        }
+        
+        initRadarChart(resultData);
+        
+        initTestInfo(resultData);
+        
+        const loadingElements = document.querySelectorAll('.loading-content');
+        loadingElements.forEach(element => {
+            element.style.display = 'none';
+        });
+        
+        console.log('结果页面初始化完成');
+    } catch (error) {
+        console.error('初始化结果页面时出错:', error);
+        const loadingElements = document.querySelectorAll('.loading-content');
+        loadingElements.forEach(element => {
+            element.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>加载失败，请刷新页面重试</span>';
+        });
+    }
+}
+
+function initRadarChart(resultData) {
+    try {
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        if (!ctx) {
+            console.warn('雷达图容器不存在');
+            return;
+        }
+        
+        if (!resultData) return;
+        
+        const { scores } = resultData;
+        const maxScore = 30;
+        
+        const data = [
+            (scores.A / maxScore) * 10,
+            (scores.B / maxScore) * 10,
+            (scores.C / maxScore) * 10,
+            (scores.D / maxScore) * 10
+        ];
+        
+        const mean = data.reduce((a, b) => a + b) / data.length;
+        const variance = data.reduce((sq, n) => sq + Math.pow(n - mean, 2), 0) / data.length;
+        const stdDev = Math.sqrt(variance);
+        const balancePercent = Math.max(0, 100 - (stdDev * 15));
+        
+        updateBalanceScore(balancePercent);
+        
+        if (typeof Chart === 'undefined') {
+            console.warn('Chart.js未加载，跳过雷达图初始化');
+            updateDimensionBars(scores);
+            updateDominanceScore(scores);
+            return;
+        }
+        
+        const radarChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['自由创造', '逻辑分析', '沟通协调', '艺术感知'],
+                datasets: [{
+                    label: '你的天赋分布',
+                    data: data,
+                    backgroundColor: 'rgba(74, 144, 226, 0.2)',
+                    borderColor: '#4A90E2',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#4A90E2',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6
+                }]
             },
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        padding: 20,
-                        usePointStyle: true,
-                        font: {
-                            size: 13,
-                            family: "'Segoe UI', 'Microsoft YaHei', sans-serif"
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 10,
+                        min: 0,
+                        ticks: {
+                            stepSize: 2,
+                            backdropColor: 'transparent',
+                            color: '#666',
+                            font: {
+                                size: 11
+                            }
                         },
-                        color: '#2c3e50'
+                        pointLabels: {
+                            font: {
+                                size: 14,
+                                weight: '600',
+                                family: "'Segoe UI', 'Microsoft YaHei', sans-serif"
+                            },
+                            color: '#2c3e50'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        angleLines: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        }
                     }
                 },
-                tooltip: {
-                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                    titleColor: '#2c3e50',
-                    bodyColor: '#2c3e50',
-                    borderColor: '#e0e0e0',
-                    borderWidth: 1,
-                    cornerRadius: 8,
-                    callbacks: {
-                        label: function(context) {
-                            const label = context.dataset.label || '';
-                            const value = context.raw;
-                            const description = getDimensionDescription(context.dataIndex, value);
-                            return [
-                                `${label}: ${value.toFixed(1)}/10`,
-                                description
-                            ];
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            font: {
+                                size: 13,
+                                family: "'Segoe UI', 'Microsoft YaHei', sans-serif"
+                            },
+                            color: '#2c3e50'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                        titleColor: '#2c3e50',
+                        bodyColor: '#2c3e50',
+                        borderColor: '#e0e0e0',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.dataset.label || '';
+                                const value = context.raw;
+                                const description = getDimensionDescription(context.dataIndex, value);
+                                return [
+                                    `${label}: ${value.toFixed(1)}/10`,
+                                    description
+                                ];
+                            }
                         }
                     }
                 }
             }
-        }
-    });
-    
-    updateDimensionBars(scores);
-    
-    updateDominanceScore(scores);
-    
-    if (resultData.talentType) {
-        populateTabContent(resultData.talentType);
+        });
+        
+        updateDimensionBars(scores);
+        
+        updateDominanceScore(scores);
+        
+        console.log('雷达图初始化完成');
+    } catch (error) {
+        console.error('初始化雷达图时出错:', error);
     }
 }
 
@@ -384,97 +423,106 @@ function fallbackCopyTextToClipboard(text, buttonElement, originalText) {
 }
 
 function populateTabContent(talentType) {
-    const talentDetails = talentDetailsConfig[talentType];
-    if (!talentDetails) return;
-    
-    const strengthsContainer = document.getElementById('strengths');
-    if (strengthsContainer) {
-        strengthsContainer.innerHTML = talentDetails.strengths.map((strength, index) => `
-            <div class="strength-item">
-                <div class="strength-text">
-                    <h4>
-                        <span class="strength-icon" style="background-color: ${talentDetails.color};">
-                            <i class="${strength.icon}"></i>
-                        </span>
-                        ${strength.title}
-                    </h4>
-                    <p>${strength.description}</p>
-                </div>
-            </div>
-        `).join('');
-    }
-    
-    const manifestationContainer = document.getElementById('manifestation');
-    if (manifestationContainer) {
-        manifestationContainer.innerHTML = `
-            <div class="manifestation-list">
-                ${talentDetails.manifestations.map(item => `
-                    <div class="manifestation-item">
-                        <div class="check-icon">✓</div>
-                        <p>${item}</p>
-                    </div>
-                `).join('')}
-            </div>
-        `;
-    }
-    
-    const activationContainer = document.getElementById('activation');
-    if (activationContainer) {
-        activationContainer.innerHTML = `
-            <div class="suggestions-grid">
-                ${talentDetails.activationSuggestions.map((suggestion, index) => `
-                    <div class="suggestion-card">
-                        <div class="suggestion-number">${index + 1}</div>
-                        <h4>${suggestion.title}</h4>
-                        <p>${suggestion.description}</p>
-                    </div>
-                `).join('')}
-            </div>
-        `;
-    }
-    
-    const careerContainer = document.getElementById('career');
-    if (careerContainer) {
-        careerContainer.innerHTML = `
-            <div class="career-tiers">
-                <div class="tier">
-                    <h4><span class="tier-label">高度匹配</span> 💼</h4>
-                    <div class="career-list">
-                        ${talentDetails.careerPaths.highlyMatched.map(item => `
-                            <div class="career-item">
-                                <div class="career-name">${item.title}</div>
-                                <div class="career-description">- ${item.description}</div>
-                            </div>
-                        `).join('')}
+    try {
+        const talentDetails = talentDetailsConfig[talentType];
+        if (!talentDetails) {
+            console.warn('天赋类型配置不存在:', talentType);
+            return;
+        }
+        
+        const strengthsContainer = document.getElementById('strengths');
+        if (strengthsContainer) {
+            strengthsContainer.innerHTML = talentDetails.strengths.map((strength, index) => `
+                <div class="strength-item">
+                    <div class="strength-text">
+                        <h4>
+                            <span class="strength-icon" style="background-color: ${talentDetails.color};">
+                                <i class="${strength.icon}"></i>
+                            </span>
+                            ${strength.title}
+                        </h4>
+                        <p>${strength.description}</p>
                     </div>
                 </div>
-                <div class="tier">
-                    <h4><span class="tier-label">良好匹配</span> 👍</h4>
-                    <div class="career-list">
-                        ${talentDetails.careerPaths.wellMatched.map(item => `
-                            <div class="career-item">
-                                <div class="career-name">${item.title}</div>
-                                <div class="career-description">- ${item.description}</div>
-                            </div>
-                        `).join('')}
+            `).join('');
+        }
+        
+        const manifestationContainer = document.getElementById('manifestation');
+        if (manifestationContainer) {
+            manifestationContainer.innerHTML = `
+                <div class="manifestation-list">
+                    ${talentDetails.manifestations.map(item => `
+                        <div class="manifestation-item">
+                            <div class="check-icon">✓</div>
+                            <p>${item}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        const activationContainer = document.getElementById('activation');
+        if (activationContainer) {
+            activationContainer.innerHTML = `
+                <div class="suggestions-grid">
+                    ${talentDetails.activationSuggestions.map((suggestion, index) => `
+                        <div class="suggestion-card">
+                            <div class="suggestion-number">${index + 1}</div>
+                            <h4>${suggestion.title}</h4>
+                            <p>${suggestion.description}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        const careerContainer = document.getElementById('career');
+        if (careerContainer) {
+            careerContainer.innerHTML = `
+                <div class="career-tiers">
+                    <div class="tier">
+                        <h4><span class="tier-label">高度匹配</span> 💼</h4>
+                        <div class="career-list">
+                            ${talentDetails.careerPaths.highlyMatched.map(item => `
+                                <div class="career-item">
+                                    <div class="career-name">${item.title}</div>
+                                    <div class="career-description">- ${item.description}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="tier">
+                        <h4><span class="tier-label">良好匹配</span> 👍</h4>
+                        <div class="career-list">
+                            ${talentDetails.careerPaths.wellMatched.map(item => `
+                                <div class="career-item">
+                                    <div class="career-name">${item.title}</div>
+                                    <div class="career-description">- ${item.description}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="tier">
+                        <h4><span class="tier-label">潜力领域</span> 🔍</h4>
+                        <div class="career-list">
+                            ${talentDetails.careerPaths.potential.map(item => `
+                                <div class="career-item">
+                                    <div class="career-name">${item.title}</div>
+                                    <div class="career-description">- ${item.description}</div>
+                                </div>
+                            `).join('')}
+                        </div>
                     </div>
                 </div>
-                <div class="tier">
-                    <h4><span class="tier-label">潜力领域</span> 🔍</h4>
-                    <div class="career-list">
-                        ${talentDetails.careerPaths.potential.map(item => `
-                            <div class="career-item">
-                                <div class="career-name">${item.title}</div>
-                                <div class="career-description">- ${item.description}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            </div>
-        `;
+            `;
+        }
+        
+        updateComparisonAnalysis(talentType, talentDetails);
+        
+        console.log('选项卡内容填充完成');
+    } catch (error) {
+        console.error('填充选项卡内容时出错:', error);
     }
-    
-    updateComparisonAnalysis(talentType, talentDetails);
 }
 
 function updateComparisonAnalysis(talentType, talentDetails) {
@@ -586,20 +634,29 @@ function updateActionPlan(talentType, talentDetails) {
 
 
 
-function initTestInfo() {
-    const resultData = JSON.parse(localStorage.getItem('dreamTestResult'));
-    
-    if (resultData) {
+function initTestInfo(resultData) {
+    try {
+        if (!resultData) return;
+        
         const talentType = resultData.talentType;
         const talentDetails = talentDetailsConfig[talentType];
         const scores = resultData.scores;
         
-        document.getElementById('talentTitle').textContent = talentDetails.title;
-        document.getElementById('talentSubtitle').textContent = talentDetails.subtitle;
+        if (!talentDetails) {
+            console.warn('天赋类型配置不存在:', talentType);
+            return;
+        }
+        
+        const talentTitle = document.getElementById('talentTitle');
+        const talentSubtitle = document.getElementById('talentSubtitle');
+        if (talentTitle) talentTitle.textContent = talentDetails.title;
+        if (talentSubtitle) talentSubtitle.textContent = talentDetails.subtitle;
         
         const talentIcon = document.getElementById('talentIcon');
-        talentIcon.innerHTML = `<i class="${talentDetails.icon}"></i>`;
-        talentIcon.style.backgroundColor = talentDetails.color;
+        if (talentIcon) {
+            talentIcon.innerHTML = `<i class="${talentDetails.icon}"></i>`;
+            talentIcon.style.backgroundColor = talentDetails.color;
+        }
         
         updatePageColors(talentDetails.color);
         
@@ -625,8 +682,13 @@ function initTestInfo() {
             const testDate = new Date(resultData.timestamp);
             const dateStr = testDate.toLocaleDateString('zh-CN');
             
-            document.getElementById('testDate').textContent = dateStr;
+            const testDateElement = document.getElementById('testDate');
+            if (testDateElement) testDateElement.textContent = dateStr;
         }
+        
+        console.log('测试信息初始化完成');
+    } catch (error) {
+        console.error('初始化测试信息时出错:', error);
     }
 }
 
